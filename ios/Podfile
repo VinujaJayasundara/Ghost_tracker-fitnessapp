@@ -1,0 +1,51 @@
+# iOS Pod configuration file
+# File: ios/Podfile
+
+platform :ios, '12.4'  # Minimum iOS version
+
+# Target iOS 12.4+ for maximum compatibility
+# Update this if you need features from newer iOS versions
+
+target 'GhostTracker' do
+  # React Native core pods
+  pod 'React-Core'
+  pod 'React-RCTActionSheet'
+  pod 'React-RCTAnimation'
+  pod 'React-RCTBlob'
+  pod 'React-RCTImage'
+  pod 'React-RCTLinking'
+  pod 'React-RCTNetwork'
+  pod 'React-RCTSettings'
+  pod 'React-RCTText'
+  pod 'React-RCTVibration'
+  pod 'React-RCTWebSocket'
+
+  # React Native navigation
+  pod 'react-native-gesture-handler', :path => '../node_modules/react-native-gesture-handler'
+  pod 'react-native-safe-area-context', :path => '../node_modules/react-native-safe-area-context'
+  pod 'react-native-screens', :path => '../node_modules/react-native-screens'
+
+  # GPS and location services
+  pod 'react-native-geolocation-service', :path => '../node_modules/react-native-geolocation-service'
+  pod 'react-native-permissions', :path => '../node_modules/react-native-permissions'
+
+  # SQLite for local data storage
+  pod 'react-native-sqlite-storage', :path => '../node_modules/react-native-sqlite-storage'
+
+  # React Native DevTools (development only)
+  post_install do |installer|
+    react_native_post_install(installer)
+    
+    # Set minimum deployment target for all pods
+    installer.pods_project.targets.each do |target|
+      flutter_additional_ios_build_settings(target)
+      target.build_configurations.each do |config|
+        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+          '$(inherited)',
+          'FB_SONARKIT_ENABLED=1'
+        ]
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.4'
+      end
+    end
+  end
+end

@@ -1,0 +1,127 @@
+./Ghost-Tracker fitness app
+│
+├── 📦 src/
+│   ├── 📁 components/
+│   │   ├── Button.tsx                 # Reusable button with variants
+│   │   ├── StatCard.tsx              # Statistics card component
+│   │   ├── LoadingSpinner.tsx        # Loading indicator
+│   │   ├── index.ts                  # Component exports
+│   │   └── __tests__/
+│   │       └── StatCard.test.tsx     # Component tests
+│   │
+│   ├── 📁 screens/
+│   │   ├── HomeScreen.tsx            # Main dashboard screen
+│   │   └── index.ts                  # Screen exports
+│   │
+│   ├── 📁 services/
+│   │   ├── ApiService.ts             # HTTP client with interceptors
+│   │   ├── StorageService.ts         # Local storage wrapper
+│   │   ├── FitnessService.ts         # Fitness API endpoints
+│   │   └── index.ts                  # Service exports
+│   │
+│   ├── 📁 models/
+│   │   ├── User.ts                   # User data model
+│   │   ├── Workout.ts                # Workout data model
+│   │   └── index.ts                  # Model exports
+│   │
+│   ├── 📁 database/
+│   │   └── index.ts                  # Database configuration
+│   │
+│   ├── 📁 context/
+│   │   └── FitnessStore.ts           # Zustand store (global state)
+│   │
+│   ├── 📁 navigation/
+│   │   ├── RootNavigator.tsx         # Main navigation stack
+│   │   ├── types.ts                  # Navigation types
+│   │   └── index.ts                  # Navigation exports
+│   │
+│   ├── 📁 utils/
+│   │   └── index.ts                  # DateUtils, NumberUtils, ValidationUtils, StringUtils
+│   │
+│   ├── 📁 types/
+│   │   └── index.ts                  # Global TypeScript types (User, Workout, etc.)
+│   │
+│   ├── 📁 styles/
+│   │   └── appStyles.ts              # Global styles, colors, spacing
+│   │
+│   └── App.tsx                        # Root component with navigation
+│
+├── 📄 index.js                        # Entry point
+│
+├── 📄 package.json                    # Dependencies and scripts
+│
+├── 📄 tsconfig.json                   # TypeScript configuration with path aliases
+│
+├── 📄 babel.config.js                 # Babel transpilation config
+│
+├── 📄 metro.config.js                 # React Native bundler config
+│
+├── 📄 .eslintrc.json                  # ESLint linting rules
+│
+├── 📄 jest.config.js                  # Jest testing configuration
+│
+├── 📄 jest.setup.js                   # Jest setup file
+│
+├── 📄 .prettierrc                     # Prettier formatting rules
+│
+├── 📄 .gitignore                      # Git ignore patterns
+│
+├── 📄 .env.example                    # Environment variables template
+│
+├── 📄 app.json                        # React Native app configuration
+│
+├── 📄 README.md                       # Complete project documentation
+│
+├── 📄 QUICKSTART.md                   # Quick start guide for developers
+│
+├── 📄 DOCUMENTATION.md                # Detailed API and architecture docs
+│
+└── 📄 CONTRIBUTING.md                 # Contributing guidelines
+
+═══════════════════════════════════════════════════════════════
+
+Key Features:
+✅ Modular architecture with clear separation of concerns
+✅ TypeScript with strict mode enabled
+✅ Path aliases for clean imports (@components, @services, etc.)
+✅ Zustand state management
+✅ React Navigation setup
+✅ Comprehensive type definitions
+✅ Utility functions (Date, Number, Validation, String)
+✅ Service layer (API, Storage, Fitness)
+✅ Data models with business logic
+✅ Global styles and theme
+✅ Reusable components
+✅ Complete Home Screen example
+✅ Testing setup (Jest + React Testing Library)
+✅ ESLint and Prettier configuration
+✅ Environment variable setup
+✅ Comprehensive documentation
+✅ Contributing guidelines
+✅ Production-ready structure
+
+═══════════════════════════════════════════════════════════════
+
+Commands:
+npm start              - Start development server
+npm run android        - Run on Android device/emulator
+npm run ios           - Run on iOS simulator
+npm run type-check    - Check TypeScript errors
+npm run lint          - Run ESLint
+npm test              - Run tests
+npm run test:watch    - Watch mode for tests
+
+═══════════════════════════════════════════════════════════════
+
+Path Aliases (configured in tsconfig.json):
+@components/*   → src/components/
+@screens/*      → src/screens/
+@services/*     → src/services/
+@database/*     → src/database/
+@utils/*        → src/utils/
+@models/*       → src/models/
+@types/*        → src/types/
+@context/*      → src/context/
+@navigation/*   → src/navigation/
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ============================================ -->
+	<!-- Application Configuration -->
+	<!-- ============================================ -->
+
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+
+	<key>CFBundleName</key>
+	<string>Ghost Tracker</string>
+
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+
+	<key>CFBundleVersion</key>
+	<string>1</string>
+
+	<!-- ============================================ -->
+	<!-- Location Tracking Permissions (REQUIRED) -->
+	<!-- ============================================ -->
+
+	<!-- Used in iOS 11+ for when-in-use location access -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Ghost Tracker needs your location to track your workout while using the app. Your location data is stored locally on your device.</string>
+
+	<!-- Used in iOS 11+ for always-available location access (background) -->
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Ghost Tracker needs your location to track your workouts even when in the background. Your location data is stored locally on your device.</string>
+
+	<!-- Legacy key for iOS 10 and earlier (still supported) -->
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Ghost Tracker needs your location to track your fitness activities. Your location data is stored locally on your device.</string>
+
+	<!-- ============================================ -->
+	<!-- Optional Permission Descriptions -->
+	<!-- ============================================ -->
+
+	<!-- If using motion tracking -->
+	<key>NSMotionUsageDescription</key>
+	<string>Ghost Tracker uses motion data to detect your fitness activity and movement patterns.</string>
+
+	<!-- If using Bluetooth for fitness devices -->
+	<!-- <key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Ghost Tracker uses Bluetooth to connect to your fitness devices and wearables.</string> -->
+
+	<!-- If using health data -->
+	<!-- <key>NSHealthShareUsageDescription</key>
+	<string>Ghost Tracker needs access to your health data to improve workout tracking.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Ghost Tracker stores health data from your workouts.</string> -->
+
+	<!-- ============================================ -->
+	<!-- Display and UI Configuration -->
+	<!-- ============================================ -->
+
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>armv7</string>
+	</array>
+
+	<!-- Supported orientations -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+
+	<!-- iPad orientations -->
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+
+	<!-- ============================================ -->
+	<!-- Background Modes (for continuous tracking) -->
+	<!-- ============================================ -->
+
+	<!-- Enable background location updates if needed -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<!-- <string>location</string> -->
+	</array>
+
+	<!-- ============================================ -->
+	<!-- Network Configuration -->
+	<!-- ============================================ -->
+
+	<!-- Allow unsecured HTTP communications during development -->
+	<!-- Remove this or set to false in production -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<false/>
+		<key>NSAllowsArbitraryLoadsForMedia</key>
+		<false/>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<false/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<!-- Add your development domains here if needed -->
+			<!-- <key>localhost</key>
+			<dict>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+				<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSTemporaryExceptionMinimumTLSVersion</key>
+				<string>TLSv1.1</string>
+			</dict> -->
+		</dict>
+	</key>
+
+	<!-- ============================================ -->
+	<!-- Privacy and Security -->
+	<!-- ============================================ -->
+
+	<!-- Privacy Manifest (iOS 17+) -->
+	<key>NSPrivacyTracking</key>
+	<false/>
+
+	<!-- Require user consent for IDFA (iOS 14.5+) -->
+	<key>NSUserTrackingUsageDescription</key>
+	<string>This app does not track you across other apps or websites.</string>
+
+	<!-- ============================================ -->
+	<!-- System Configuration -->
+	<!-- ============================================ -->
+
+	<key>NSBonjourServices</key>
+	<array/>
+
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Ghost Tracker uses local network to sync workout data across your devices.</string>
+
+	<!-- ============================================ -->
+	<!-- Third-Party Framework Configuration -->
+	<!-- ============================================ -->
+
+	<!-- If using Firebase, add GoogleService-Info.plist -->
+	<!-- <key>FIREBASE_ENABLED</key>
+	<true/> -->
+
+	<!-- If using Sentry for crash reporting -->
+	<!-- <key>SENTRY_ENABLED</key>
+	<true/> -->
+
+</dict>
+</plist>
