@@ -13,6 +13,7 @@ import {
   RefreshControl,
   TouchableOpacity,
   Alert,
+  Platform,
 } from 'react-native';
 import { StatCard, Button, LoadingSpinner } from '@components/index';
 import { useRunSession, useUserProfile } from '@database/hooks';
@@ -42,8 +43,41 @@ const HomeScreen: React.FC<HomeScreenProps> = ({  }) => {
   });
   const [currentUser, setCurrentUser] = useState<{ name: string; pace: number } | null>(null);
 
+  const isWeb = Platform.OS === 'web';
+
   const { sessions, loading, fetchAllSessions, getSessionStats } = useRunSession();
   const { users, fetchUsers } = useUserProfile();
+
+  // Demo data for web
+  const demoWorkoutItems: WorkoutItem[] = [
+    {
+      id: '1',
+      name: '5.2km Run',
+      type: 'cardio',
+      duration: 3000,
+      distance: 5.2,
+      pace: 5.74,
+      time: 'Today',
+    },
+    {
+      id: '2',
+      name: '8.5km Run',
+      type: 'cardio',
+      duration: 4800,
+      distance: 8.5,
+      pace: 5.6,
+      time: 'Yesterday',
+    },
+    {
+      id: '3',
+      name: '3.2km Run',
+      type: 'cardio',
+      duration: 1800,
+      distance: 3.2,
+      pace: 5.9,
+      time: '2 days ago',
+    },
+  ];
 
   useEffect(() => {
     loadData();
@@ -51,6 +85,22 @@ const HomeScreen: React.FC<HomeScreenProps> = ({  }) => {
 
   const loadData = async () => {
     try {
+      if (isWeb) {
+        // Use demo data on web
+        setCurrentUser({
+          name: 'Runner',
+          pace: 5.74,
+        });
+        setStats({
+          totalSessions: 3,
+          totalDistance: 16.9,
+          totalDuration: 9600,
+          averagePace: 5.74,
+        });
+        setWorkoutItems(demoWorkoutItems);
+        return;
+      }
+
       // Load users
       await fetchUsers();
 
@@ -58,10 +108,27 @@ const HomeScreen: React.FC<HomeScreenProps> = ({  }) => {
       await fetchAllSessions();
     } catch (error) {
       console.error('Error loading data:', error);
+      // Fallback to demo data if there's an error
+      if (isWeb) {
+        setCurrentUser({
+          name: 'Runner',
+          pace: 5.74,
+        });
+        setStats({
+          totalSessions: 3,
+          totalDistance: 16.9,
+          totalDuration: 9600,
+          averagePace: 5.74,
+        });
+        setWorkoutItems(demoWorkoutItems);
+      }
     }
   };
 
   useEffect(() => {
+    if (isWeb) {
+      return; // Skip on web, we already set demo data
+    }
     if (sessions.length > 0 && users.length > 0) {
       updateUIData();
     }

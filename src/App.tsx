@@ -29,8 +29,12 @@ export function App(): React.ReactElement {
     try {
       console.log('Starting app initialization...');
       
-      // Initialize database
-      await initializeDatabase();
+      // Initialize database (skip errors on mobile)
+      try {
+        await initializeDatabase();
+      } catch (dbError) {
+        console.warn('Database init failed, continuing without DB:', dbError);
+      }
       
       console.log('App initialized successfully');
     } catch (err: unknown) {

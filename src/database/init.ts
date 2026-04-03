@@ -3,14 +3,26 @@
  * Helper functions for database setup and management
  */
 
+import { Platform } from 'react-native';
 import { db } from './SQLiteDatabase';
 import { UserProfileQueries, TelemetryQueries, RunSessionQueries } from './queries';
+
+/**
+ * Check if running on web
+ */
+const isWeb = Platform.OS === 'web';
 
 /**
  * Initialize database and perform setup
  */
 export async function initializeDatabase(): Promise<void> {
   try {
+    // Skip database initialization on web
+    if (isWeb) {
+      console.log('Running on web - skipping SQLite initialization');
+      return;
+    }
+
     // Initialize database connection and create tables
     await db.initialize();
 
@@ -22,7 +34,12 @@ export async function initializeDatabase(): Promise<void> {
     await seedInitialData();
   } catch (error) {
     console.error('Database initialization failed:', error);
-    throw error;
+    // Don't throw on mobile to prevent crashes
+    if (Platform.OS !== 'web') {
+      console.warn('Database initialization failed, continuing without database');
+    } else {
+      throw error;
+    }
   }
 }
 
@@ -31,6 +48,10 @@ export async function initializeDatabase(): Promise<void> {
  * Creates sample user and run session data for testing
  */
 export async function seedInitialData(): Promise<void> {
+  if (isWeb) {
+    return; // Skip on web
+  }
+
   try {
     // Check if user already exists
     const existingUsers = await UserProfileQueries.getAll();
@@ -139,6 +160,10 @@ export async function getDatabaseStats(): Promise<DatabaseStats> {
  * Close database connection
  */
 export async function closeDatabase(): Promise<void> {
+  if (isWeb) {
+    return; // Skip on web
+  }
+
   try {
     await db.close();
     console.log('Database closed');
